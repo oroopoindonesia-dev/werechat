@@ -1,37 +1,25 @@
 <!doctype html>
 <html lang="en">
 	<head>
-		<!-- Basic Page Needs
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
 		<meta charset="utf-8" />
 		<title>WereChat</title>
 		<meta name="description" content="WereChat is a real-time chat platform with unique shareable room IDs." />
 		<meta name="author" content="WereChat" />
-
-		<!-- Mobile Specific Metas
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="theme-color" content="#0066ff" />
 
-		<!-- PWA Manifest
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+		<!-- PWA Manifest & Icons -->
 		<link rel="manifest" href="/manifest.json" />
 		<link rel="apple-touch-icon" href="/Minimalist_modern_app_icon_logo_for_WereChat_two_overlapping.png" />
+		<link rel="icon" type="image/jpeg" href="/Minimalist_modern_app_icon_logo_for_WereChat_two_overlapping.jpg" />
 
-		<!-- CSS
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+		<!-- CSS & Script -->
 		<link rel="stylesheet" href="/css/normalize.css" />
 		<link rel="stylesheet" href="/css/skeleton.css" />
 		<link rel="stylesheet" href="/styles.css" />
-
-		<!-- Favicon
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
-		<link rel="icon" type="image/jpeg" href="/Minimalist_modern_app_icon_logo_for_WereChat_two_overlapping.jpg" />
 		<script src="/dist/index.js" type="module"></script>
 	</head>
 	<body>
-		<!-- Primary Page Layout
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
 		<div class="container" style="width: 95%; height: 100%">
 			<div class="row" style="height: 100%">
 				<div class="one-third column" style="margin-top: 25%">
@@ -39,28 +27,43 @@
 					<p>
 				       WereChat is a chat platform that generates a unique ID for you to share with anyone; once this ID has been created and shared, you are all set to begin a conversation. 
 					</p>
+					<!-- Tombol Install App -->
+					<button id="installBtn" class="button-primary" style="margin-top: 10px;">
+						Install WereChat App
+					</button>
 				</div>
 				<div class="two-thirds column" id="root"></div>
 			</div>
 		</div>
 
-		<!-- Register Service Worker (sw.js)
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+		<!-- Register Service Worker & Tombol Install -->
 		<script>
 			if ('serviceWorker' in navigator) {
 				window.addEventListener('load', () => {
-					navigator.serviceWorker
-						.register('/sw.js')
-						.then((registration) => {
-							console.log('ServiceWorker registered with scope:', registration.scope);
-						})
-						.catch((error) => {
-							console.error('ServiceWorker registration failed:', error);
-						});
+					navigator.serviceWorker.register('/sw.js');
 				});
 			}
+
+			let deferredPrompt;
+			const installBtn = document.getElementById('installBtn');
+
+			window.addEventListener('beforeinstallprompt', (e) => {
+				e.preventDefault();
+				deferredPrompt = e;
+			});
+
+			installBtn.addEventListener('click', async () => {
+				if (deferredPrompt) {
+					deferredPrompt.prompt();
+					const { outcome } = await deferredPrompt.userChoice;
+					if (outcome === 'accepted') {
+						installBtn.style.display = 'none';
+					}
+					deferredPrompt = null;
+				} else {
+					alert('To install WereChat: open your browser menu (⋮ or Share) and select "Install app" or "Add to Home Screen".');
+				}
+			});
 		</script>
-		<!-- End Document
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
 	</body>
 </html>
