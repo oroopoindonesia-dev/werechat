@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
@@ -6,7 +6,7 @@
 		<meta name="description" content="WereChat is a real-time chat platform with unique shareable room IDs." />
 		<meta name="author" content="WereChat" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="theme-color" content="#0066ff" />
+		<meta name="theme-color" content="#0088cc" />
 
 		<!-- PWA Manifest & Icons -->
 		<link rel="manifest" href="/manifest.json" />
@@ -20,19 +20,29 @@
 		<script src="/dist/index.js" type="module"></script>
 	</head>
 	<body>
-		<div class="container" style="width: 95%; height: 100%">
-			<div class="row" style="height: 100%">
-				<div class="one-third column" style="margin-top: 25%">
-					<h4><b>WereChat</b>, @2026 was made with all my heart</h4>
-					<p>
-				       WereChat is a chat platform that generates a unique ID for you to share with anyone; once this ID has been created and shared, you are all set to begin a conversation. 
-					</p>
-					<!-- Tombol Install App -->
-					<button id="installBtn" class="button-primary" style="margin-top: 10px;">
-						Install WereChat App
-					</button>
+		<div class="container">
+			<div class="row">
+				<!-- Panel Info WereChat -->
+				<div class="four columns">
+					<div class="chat-brand-panel">
+						<div class="brand-header">
+							<img src="/Minimalist_modern_app_icon_logo_for_WereChat_two_overlapping.png" alt="WereChat Logo" />
+							<div>
+								<h4 class="brand-title">WereChat</h4>
+								<span class="brand-badge">Instant & Private • @2026</span>
+							</div>
+						</div>
+						<p class="brand-desc">
+							WereChat is a chat platform that generates a unique ID for you to share with anyone; once this ID has been created and shared, you are all set to begin a conversation.
+						</p>
+						<button id="installBtn" class="button-primary">
+							Install WereChat App
+						</button>
+					</div>
 				</div>
-				<div class="two-thirds column" id="root"></div>
+
+				<!-- Area Ruang Obrolan Utama -->
+				<div class="eight columns" id="root"></div>
 			</div>
 		</div>
 
