@@ -9,15 +9,15 @@
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "/Minimalist_modern_app_icon_logo_for_WereChat_two_overlapping.jpg",
+      "src": "/Minimalist_modern_app_icon_logo_for_WereChat_two_overlapping.png",
       "sizes": "192x192",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/Minimalist_modern_app_icon_logo_for_WereChat_two_overlapping.jpg",
+      "src": "/Minimalist_modern_app_icon_logo_for_WereChat_two_overlapping.png",
       "sizes": "512x512",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any"
     }
   ]
