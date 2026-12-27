@@ -1,4 +1,4 @@
-const CACHE_NAME = 'werechat-static-v6';
+const CACHE_NAME = 'werechat-static-v7';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
