@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
@@ -35,6 +35,37 @@
 						<p class="brand-desc">
 							WereChat is a chat platform that generates a unique ID for you to share with anyone; once this ID has been created and shared, you are all set to begin a conversation.
 						</p>
+
+						<!-- 1. Kolom Link Ruangan Otomatis + Tombol Copy & Share (Solusi untuk PWA) -->
+						<div style="background: #f0f6fa; padding: 12px; border-radius: 14px; margin-bottom: 12px; border: 1px solid rgba(0, 136, 204, 0.18);">
+							<label style="font-size: 11.5px; font-weight: 700; color: #0088cc; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 6px; display: block;">
+								Your Room Link (Share to Chat):
+							</label>
+							<input type="text" id="roomLinkInput" readonly value="Loading link..." style="width: 100%; font-size: 12.5px; padding: 6px 12px; border-radius: 10px; border: 1px solid #cce3f0; background: #ffffff; color: #111b21; margin-bottom: 8px; height: 36px;" />
+							<div style="display: flex; gap: 8px;">
+								<button id="copyLinkBtn" type="button" style="flex: 1; height: 36px; line-height: 36px; padding: 0 12px; font-size: 12.5px; border-radius: 18px; background-color: #00a884; color: #ffffff; border: none; font-weight: 600; cursor: pointer;">
+									Copy Link
+								</button>
+								<button id="shareLinkBtn" type="button" style="flex: 1; height: 36px; line-height: 36px; padding: 0 12px; font-size: 12.5px; border-radius: 18px; background-color: #0088cc; color: #ffffff; border: none; font-weight: 600; cursor: pointer;">
+									Share
+								</button>
+							</div>
+						</div>
+
+						<!-- 2. Kolom Join Link/ID Teman (Agar Pengguna PWA Bisa Masuk ke Room Orang Lain) -->
+						<div style="background: #f8fafc; padding: 12px; border-radius: 14px; margin-bottom: 14px; border: 1px solid rgba(0, 0, 0, 0.08);">
+							<label style="font-size: 11.5px; font-weight: 700; color: #54656f; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 6px; display: block;">
+								Join Friend's Link / ID:
+							</label>
+							<div style="display: flex; gap: 6px;">
+								<input type="text" id="joinRoomInput" placeholder="Paste room link or ID..." style="flex: 1; font-size: 12.5px; padding: 6px 12px; border-radius: 18px; border: 1px solid #cbd5e1; background: #ffffff; color: #111b21; margin-bottom: 0; height: 36px;" />
+								<button id="joinRoomBtn" type="button" style="height: 36px; line-height: 36px; padding: 0 16px; font-size: 12.5px; border-radius: 18px; background-color: #111b21; color: #ffffff; border: none; font-weight: 600; cursor: pointer;">
+									Join
+								</button>
+							</div>
+						</div>
+
+						<!-- Tombol Install PWA -->
 						<button id="installBtn" class="button-primary">
 							Install WereChat App
 						</button>
@@ -46,14 +77,81 @@
 			</div>
 		</div>
 
-		<!-- Register Service Worker & Tombol Install -->
+		<!-- Script Kolom Link, Copy/Share, Join Room, & PWA -->
 		<script>
+			const roomLinkInput = document.getElementById('roomLinkInput');
+			const copyLinkBtn = document.getElementById('copyLinkBtn');
+			const shareLinkBtn = document.getElementById('shareLinkBtn');
+			const joinRoomInput = document.getElementById('joinRoomInput');
+			const joinRoomBtn = document.getElementById('joinRoomBtn');
+
+			// 1. Otomatis tampilkan Link Ruangan lengkap di dalam kolom
+			function syncRoomLink() {
+				const currentUrl = window.location.href;
+				if (roomLinkInput.value !== currentUrl) {
+					roomLinkInput.value = currentUrl;
+				}
+			}
+			setInterval(syncRoomLink, 400);
+			syncRoomLink();
+
+			// 2. Tombol Copy Link
+			copyLinkBtn.addEventListener('click', async () => {
+				try {
+					await navigator.clipboard.writeText(window.location.href);
+					copyLinkBtn.textContent = 'Copied ✓';
+					setTimeout(() => { copyLinkBtn.textContent = 'Copy Link'; }, 2000);
+				} catch (err) {
+					roomLinkInput.select();
+					document.execCommand('copy');
+					copyLinkBtn.textContent = 'Copied ✓';
+					setTimeout(() => { copyLinkBtn.textContent = 'Copy Link'; }, 2000);
+				}
+			});
+
+			// 3. Tombol Share Link (Membuka menu Share HP ke WhatsApp/Telegram)
+			shareLinkBtn.addEventListener('click', async () => {
+				const fullUrl = window.location.href;
+				if (navigator.share) {
+					try {
+						await navigator.share({
+							title: 'Join my WereChat Room',
+							text: 'Chat with me privately on WereChat!',
+							url: fullUrl
+						});
+						return;
+					} catch (e) {}
+				}
+				await navigator.clipboard.writeText(fullUrl);
+				shareLinkBtn.textContent = 'Link Copied ✓';
+				setTimeout(() => { shareLinkBtn.textContent = 'Share'; }, 2000);
+			});
+
+			// 4. Tombol Join Link atau ID Teman
+			function goToRoom() {
+				let rawInput = joinRoomInput.value.trim();
+				if (!rawInput) return;
+
+				if (rawInput.includes('/')) {
+					const parts = rawInput.split('/').filter(Boolean);
+					rawInput = parts[parts.length - 1];
+				}
+				window.location.href = '/' + encodeURIComponent(rawInput);
+			}
+
+			joinRoomBtn.addEventListener('click', goToRoom);
+			joinRoomInput.addEventListener('keypress', (e) => {
+				if (e.key === 'Enter') goToRoom();
+			});
+
+			// 5. Register Service Worker
 			if ('serviceWorker' in navigator) {
 				window.addEventListener('load', () => {
 					navigator.serviceWorker.register('/sw.js');
 				});
 			}
 
+			// 6. Tombol Install App
 			let deferredPrompt;
 			const installBtn = document.getElementById('installBtn');
 
