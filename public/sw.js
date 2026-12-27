@@ -1,4 +1,4 @@
-const CACHE_NAME = 'werechat-static-v4';
+const CACHE_NAME = 'werechat-static-v5';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -6,7 +6,7 @@ const STATIC_ASSETS = [
   '/css/normalize.css',
   '/css/skeleton.css',
   '/manifest.json',
-  '/Minimalist_modern_app_icon_logo_for_WereChat_two_overlapping.jpg', 
+  '/Minimalist_modern_app_icon_logo_for_WereChat_two_overlapping.jpg',
   '/Minimalist_modern_app_icon_logo_for_WereChat_two_overlapping.png'
 ];
 
@@ -34,14 +34,15 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Strategi Network-First & lewati jalur chat real-time (PartyKit / WebSocket)
+// Strategi Network-First & lewati jalur chat real-time serta API akun
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
-  // Jangan pernah cache koneksi WebSocket, API, atau jalur room chat (/parties)
+  // Jangan pernah cache koneksi WebSocket, API akun (/api), atau jalur room chat (/parties)
   if (
     event.request.method !== 'GET' ||
     url.pathname.startsWith('/parties') ||
+    url.pathname.startsWith('/api') ||
     event.request.headers.get('upgrade') === 'websocket'
   ) {
     return;
@@ -50,7 +51,6 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     fetch(event.request)
       .then((networkResponse) => {
-        // Perbarui cache dengan versi terbaru dari server jika berhasil
         if (networkResponse && networkResponse.status === 200) {
           const responseClone = networkResponse.clone();
           caches.open(CACHE_NAME).then((cache) => {
@@ -60,7 +60,6 @@ self.addEventListener('fetch', (event) => {
         return networkResponse;
       })
       .catch(() => {
-        // Gunakan cache hanya jika pengguna sedang offline
         return caches.match(event.request);
       })
   );
