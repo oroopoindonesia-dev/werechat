@@ -1,4 +1,4 @@
-const CACHE_NAME = 'werechat-static-v1';
+const CACHE_NAME = 'werechat-static-v2';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -6,7 +6,8 @@ const STATIC_ASSETS = [
   '/css/normalize.css',
   '/css/skeleton.css',
   '/manifest.json',
-  '/Minimalist_modern_app_icon_logo_for_WereChat_two_overlapping.jpg'
+  '/Minimalist_modern_app_icon_logo_for_WereChat_two_overlapping.jpg', 
+  '/Minimalist_modern_app_icon_logo_for_WereChat_two_overlapping.png'
 ];
 
 // Install Service Worker dan simpan aset tampilan dasar
