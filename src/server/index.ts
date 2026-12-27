@@ -7,7 +7,20 @@ import {
 
 import type { ChatMessage, Message } from "../shared";
 
-export class Chat extends Server<Env> {
+interface EnvWithDB extends Env {
+	DB: D1Database;
+}
+
+async function hashPassword(password: string): Promise<string> {
+	const encoder = new TextEncoder();
+	const data = encoder.encode(password + "_werechat_salt_2026");
+	const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+	return Array.from(new Uint8Array(hashBuffer))
+		.map((b) => b.toString(16).padStart(2, "0"))
+		.join("");
+}
+
+export class Chat extends Server<EnvWithDB> {
 	static options = { hibernate: true };
 
 	messages = [] as ChatMessage[];
@@ -17,15 +30,10 @@ export class Chat extends Server<Env> {
 	}
 
 	onStart() {
-		// this is where you can initialize things that need to be done before the server starts
-		// for example, load previous messages from a database or a service
-
-		// create the messages table if it doesn't exist
 		this.ctx.storage.sql.exec(
 			`CREATE TABLE IF NOT EXISTS messages (id TEXT PRIMARY KEY, user TEXT, role TEXT, content TEXT)`,
 		);
 
-		// load the messages from the database
 		this.messages = this.ctx.storage.sql
 			.exec(`SELECT * FROM messages`)
 			.toArray() as ChatMessage[];
@@ -41,7 +49,6 @@ export class Chat extends Server<Env> {
 	}
 
 	saveMessage(message: ChatMessage) {
-		// check if the message already exists
 		const existingMessage = this.messages.find((m) => m.id === message.id);
 		if (existingMessage) {
 			this.messages = this.messages.map((m) => {
@@ -54,7 +61,6 @@ export class Chat extends Server<Env> {
 			this.messages.push(message);
 		}
 
-		// Use parameterized queries to prevent SQL injection
 		this.ctx.storage.sql.exec(
 			`INSERT INTO messages (id, user, role, content) VALUES (?, ?, ?, ?)
 			 ON CONFLICT (id) DO UPDATE SET content = ?`,
@@ -67,10 +73,8 @@ export class Chat extends Server<Env> {
 	}
 
 	onMessage(connection: Connection, message: WSMessage) {
-		// let's broadcast the raw message to everyone else
 		this.broadcast(message);
 
-		// let's update our local messages store
 		const parsed = JSON.parse(message as string) as Message;
 		if (parsed.type === "add" || parsed.type === "update") {
 			this.saveMessage(parsed);
@@ -79,10 +83,114 @@ export class Chat extends Server<Env> {
 }
 
 export default {
-	async fetch(request, env) {
+	async fetch(request: Request, env: EnvWithDB) {
+		const url = new URL(request.url);
+
+		if (url.pathname === "/api/register" && request.method === "POST") {
+			try {
+				const body = (await request.json()) as {
+					email?: string;
+					password?: string;
+					username?: string;
+				};
+				const email = (body.email || "").trim().toLowerCase();
+				const password = body.password || "";
+				const username = (body.username || "").trim();
+
+				if (!email || !password || !username) {
+					return Response.json(
+						{ error: "Email, password, and display name are required." },
+						{ status: 400 },
+					);
+				}
+
+				if (password.length < 6) {
+					return Response.json(
+						{ error: "Password must be at least 6 characters." },
+						{ status: 400 },
+					);
+				}
+
+				const existing = await env.DB.prepare(
+					"SELECT id FROM users WHERE email = ?",
+				)
+					.bind(email)
+					.first();
+
+				if (existing) {
+					return Response.json(
+						{ error: "Email is already registered. Please log in." },
+						{ status: 409 },
+					);
+				}
+
+				const id = crypto.randomUUID();
+				const passwordHash = await hashPassword(password);
+				const createdAt = Date.now();
+
+				await env.DB.prepare(
+					"INSERT INTO users (id, email, password_hash, username, created_at) VALUES (?, ?, ?, ?, ?)",
+				)
+					.bind(id, email, passwordHash, username, createdAt)
+					.run();
+
+				return Response.json({
+					success: true,
+					user: { id, email, username },
+				});
+			} catch {
+				return Response.json(
+					{ error: "Failed to register account. Please try again." },
+					{ status: 500 },
+				);
+			}
+		}
+
+		if (url.pathname === "/api/login" && request.method === "POST") {
+			try {
+				const body = (await request.json()) as {
+					email?: string;
+					password?: string;
+				};
+				const email = (body.email || "").trim().toLowerCase();
+				const password = body.password || "";
+
+				if (!email || !password) {
+					return Response.json(
+						{ error: "Email and password are required." },
+						{ status: 400 },
+					);
+				}
+
+				const passwordHash = await hashPassword(password);
+				const user = await env.DB.prepare(
+					"SELECT id, email, username FROM users WHERE email = ? AND password_hash = ?",
+				)
+					.bind(email, passwordHash)
+					.first<{ id: string; email: string; username: string }>();
+
+				if (!user) {
+					return Response.json(
+						{ error: "Invalid email or password." },
+						{ status: 401 },
+					);
+				}
+
+				return Response.json({
+					success: true,
+					user,
+				});
+			} catch {
+				return Response.json(
+					{ error: "Failed to log in. Please try again." },
+					{ status: 500 },
+				);
+			}
+		}
+
 		return (
 			(await routePartykitRequest(request, { ...env })) ||
 			env.ASSETS.fetch(request)
 		);
 	},
-} satisfies ExportedHandler<Env>;
+} satisfies ExportedHandler<EnvWithDB>;
