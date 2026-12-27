@@ -24,6 +24,13 @@
 			}
 		]
 	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "werechat-users",
+			"database_id": "845ba6e0-2591-44a2-bc2a-30467a74a1d1"
+		}
+	],
 	"observability": {
 		"enabled": true
 	},
