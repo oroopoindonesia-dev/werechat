@@ -5,25 +5,28 @@
   –––––––––––––––––––––––––––––––––––––––––––––––––– -->
 		<meta charset="utf-8" />
 		<title>WereChat</title>
-		<meta name="description" content="" />
-		<meta name="author" content="" />
+		<meta name="description" content="WereChat is a real-time chat platform with unique shareable room IDs." />
+		<meta name="author" content="WereChat" />
 
 		<!-- Mobile Specific Metas
   –––––––––––––––––––––––––––––––––––––––––––––––––– -->
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#0066ff" />
 
-		<!-- FONT
+		<!-- PWA Manifest
   –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+		<link rel="manifest" href="/manifest.json" />
+		<link rel="apple-touch-icon" href="/Minimalist_modern_app_icon_logo_for_WereChat_two_overlapping.jpg" />
 
 		<!-- CSS
   –––––––––––––––––––––––––––––––––––––––––––––––––– -->
-		<link rel="stylesheet" href="css/normalize.css" />
-		<link rel="stylesheet" href="css/skeleton.css" />
-		<link rel="stylesheet" href="styles.css" />
+		<link rel="stylesheet" href="/css/normalize.css" />
+		<link rel="stylesheet" href="/css/skeleton.css" />
+		<link rel="stylesheet" href="/styles.css" />
 
 		<!-- Favicon
   –––––––––––––––––––––––––––––––––––––––––––––––––– -->
-		<link rel="icon" type="image/jpg" href="Minimalist_modern_app_icon_logo_for_WereChat_two_overlapping.jpg" />
+		<link rel="icon" type="image/jpeg" href="/Minimalist_modern_app_icon_logo_for_WereChat_two_overlapping.jpg" />
 		<script src="/dist/index.js" type="module"></script>
 	</head>
 	<body>
@@ -41,6 +44,22 @@
 			</div>
 		</div>
 
+		<!-- Register Service Worker (sw.js)
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+		<script>
+			if ('serviceWorker' in navigator) {
+				window.addEventListener('load', () => {
+					navigator.serviceWorker
+						.register('/sw.js')
+						.then((registration) => {
+							console.log('ServiceWorker registered with scope:', registration.scope);
+						})
+						.catch((error) => {
+							console.error('ServiceWorker registration failed:', error);
+						});
+				});
+			}
+		</script>
 		<!-- End Document
   –––––––––––––––––––––––––––––––––––––––––––––––––– -->
 	</body>
