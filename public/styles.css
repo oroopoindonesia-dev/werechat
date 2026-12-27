@@ -1,51 +1,180 @@
-body,
-html {
-	height: 100%;
+/* =========================================================
+   WERECHAT MODERN MESSENGER THEME (TELEGRAM & WHATSAPP STYLE)
+   ========================================================= */
+
+:root {
+	--bg-gradient-start: #d9ede6;
+	--bg-gradient-end: #dcebf7;
+	--bg-dot: #bfd8d2;
+	--card-bg: rgba(255, 255, 255, 0.94);
+	--primary-color: #0088cc;
+	--primary-hover: #0072ab;
+	--primary-soft: #e3f4fc;
+	--text-dark: #111b21;
+	--text-muted: #54656f;
+	--border-soft: rgba(0, 136, 204, 0.14);
+}
+
+/* 1. Latar Belakang Wallpaper Chat Menyeluruh */
+html,
+body {
+	min-height: 100vh;
 	margin: 0;
 	padding: 0;
+	background-color: var(--bg-gradient-start);
+	background-image:
+		radial-gradient(var(--bg-dot) 1.3px, transparent 1.3px),
+		linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+	background-size: 22px 22px, 100% 100%;
+	background-attachment: fixed;
+	color: var(--text-dark);
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* 2. Kontainer Utama */
+.container {
+	width: 94% !important;
+	max-width: 1120px !important;
+	padding-top: 24px;
+	padding-bottom: 32px;
+}
+
+/* 3. Kartu Panel Kiri (Info Brand WereChat) */
+.chat-brand-panel {
+	background: var(--card-bg);
+	backdrop-filter: blur(10px);
+	padding: 26px 22px;
+	border-radius: 20px;
+	box-shadow: 0 8px 28px rgba(17, 27, 33, 0.07);
+	border: 1px solid var(--border-soft);
+	margin-top: 16px;
+}
+
+.brand-header {
 	display: flex;
-	flex-direction: column;
+	align-items: center;
+	gap: 14px;
+	margin-bottom: 14px;
 }
 
-.chat {
-	padding-top: 40px;
+.brand-header img {
+	width: 52px;
+	height: 52px;
+	border-radius: 50%;
+	object-fit: cover;
+	border: 2px solid var(--primary-soft);
+	box-shadow: 0 3px 10px rgba(0, 136, 204, 0.2);
 }
 
+.brand-title {
+	margin: 0;
+	font-size: 22px;
+	font-weight: 700;
+	color: var(--text-dark);
+	line-height: 1.2;
+}
+
+.brand-badge {
+	display: inline-block;
+	font-size: 11.5px;
+	font-weight: 600;
+	color: var(--primary-color);
+	background: var(--primary-soft);
+	padding: 3px 10px;
+	border-radius: 12px;
+	margin-top: 4px;
+}
+
+.brand-desc {
+	color: var(--text-muted);
+	font-size: 14.5px;
+	line-height: 1.6;
+	margin-bottom: 20px;
+}
+
+/* 4. Tombol Install & Tombol Kirim Pesan (Menyatu Satu Warna) */
+#installBtn,
+button.button-primary,
+input[type="submit"].button-primary,
+#root button {
+	background-color: var(--primary-color) !important;
+	border: none !important;
+	color: #ffffff !important;
+	border-radius: 24px !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	height: 42px;
+	line-height: 42px;
+	padding: 0 22px;
+	text-transform: none !important;
+	letter-spacing: 0.3px;
+	box-shadow: 0 4px 12px rgba(0, 136, 204, 0.25);
+	transition: background-color 0.2s ease, transform 0.15s ease;
+	cursor: pointer;
+}
+
+#installBtn {
+	width: 100%;
+}
+
+#installBtn:hover,
+button.button-primary:hover,
+#root button:hover {
+	background-color: var(--primary-hover) !important;
+	transform: translateY(-1px);
+}
+
+/* 5. Kotak Ruang Chat Utama (#root) */
 #root {
-	flex: 1;
+	background: var(--card-bg);
+	backdrop-filter: blur(10px);
+	border-radius: 20px;
+	padding: 24px;
+	margin-top: 16px;
+	box-shadow: 0 8px 28px rgba(17, 27, 33, 0.07);
+	border: 1px solid var(--border-soft);
+	min-height: 72vh;
 	display: flex;
 	flex-direction: column;
-	justify-content: flex-end;
-	overflow-y: auto;
-	height: 100%;
-	/* padding: 10px; */
+	justify-content: space-between;
 }
 
-.message {
+/* 6. Kolom Ketik Pesan (Input Text) Ala Messenger */
+#root input[type="text"],
+#root textarea {
+	background-color: #f0f4f8 !important;
+	border: 1.5px solid transparent !important;
+	border-radius: 24px !important;
+	padding: 10px 18px !important;
+	height: 44px;
+	color: var(--text-dark) !important;
+	font-size: 14.5px;
+	transition: all 0.2s ease;
+}
+
+#root input[type="text"]:focus,
+#root textarea:focus {
+	background-color: #ffffff !important;
+	border-color: var(--primary-color) !important;
+	box-shadow: 0 0 0 3px var(--primary-soft) !important;
+	outline: none;
+}
+
+/* 7. Gelembung / Baris Pesan di Dalam Chat */
+#root ul,
+#root .messages {
+	list-style: none;
+	padding: 0;
+	margin: 0 0 16px 0;
+}
+
+#root li {
+	background: var(--primary-soft);
+	color: var(--text-dark);
+	padding: 10px 16px;
+	border-radius: 16px 16px 16px 4px;
 	margin-bottom: 10px;
-}
-
-.message .user {
-	font-weight: bold;
-	text-align: right;
-}
-
-.message .remove {
-	position: absolute;
-	width: 22px;
-	height: 20px;
-	left: -60px;
-	/* display: "block", */
-	display: none;
-	padding: 0;
-	line-height: 18px;
-	border: "none";
-}
-
-.send-message {
-	padding: 0;
-}
-
-.my-input-text::placeholder {
-	color: #ccc;
+	font-size: 14.5px;
+	line-height: 1.5;
+	border: 1px solid rgba(0, 136, 204, 0.1);
 }
