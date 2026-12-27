@@ -1,26 +1,32 @@
 /* =========================================================
-   WERECHAT MODERN MESSENGER THEME (TELEGRAM & WHATSAPP STYLE)
+   WERECHAT MODERN MESSENGER THEME (FINAL COMPLETE CSS)
    ========================================================= */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box !important;
+}
 
 :root {
 	--bg-gradient-start: #d9ede6;
 	--bg-gradient-end: #dcebf7;
 	--bg-dot: #bfd8d2;
-	--card-bg: rgba(255, 255, 255, 0.94);
+	--card-bg: rgba(255, 255, 255, 0.96);
 	--primary-color: #0088cc;
 	--primary-hover: #0072ab;
 	--primary-soft: #e3f4fc;
 	--text-dark: #111b21;
 	--text-muted: #54656f;
-	--border-soft: rgba(0, 136, 204, 0.14);
+	--border-soft: rgba(0, 136, 204, 0.16);
 }
 
-/* 1. Latar Belakang Wallpaper Chat Menyeluruh */
 html,
 body {
 	min-height: 100vh;
 	margin: 0;
 	padding: 0;
+	overflow-x: hidden;
 	background-color: var(--bg-gradient-start);
 	background-image:
 		radial-gradient(var(--bg-dot) 1.3px, transparent 1.3px),
@@ -31,44 +37,44 @@ body {
 	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
-/* 2. Kontainer Utama */
 .container {
 	width: 94% !important;
 	max-width: 1120px !important;
-	padding-top: 24px;
-	padding-bottom: 32px;
+	margin: 0 auto !important;
+	padding: 20px 0 32px 0 !important;
 }
 
-/* 3. Kartu Panel Kiri (Info Brand WereChat) */
+/* Panel Kiri (Info Brand & Link) */
 .chat-brand-panel {
+	width: 100%;
 	background: var(--card-bg);
-	backdrop-filter: blur(10px);
-	padding: 26px 22px;
+	padding: 22px 20px;
 	border-radius: 20px;
 	box-shadow: 0 8px 28px rgba(17, 27, 33, 0.07);
 	border: 1px solid var(--border-soft);
-	margin-top: 16px;
+	margin-top: 12px;
+	overflow: hidden;
 }
 
 .brand-header {
 	display: flex;
 	align-items: center;
-	gap: 14px;
+	gap: 12px;
 	margin-bottom: 14px;
 }
 
 .brand-header img {
-	width: 52px;
-	height: 52px;
+	width: 50px;
+	height: 50px;
 	border-radius: 50%;
 	object-fit: cover;
+	flex-shrink: 0;
 	border: 2px solid var(--primary-soft);
-	box-shadow: 0 3px 10px rgba(0, 136, 204, 0.2);
 }
 
 .brand-title {
 	margin: 0;
-	font-size: 22px;
+	font-size: 21px;
 	font-weight: 700;
 	color: var(--text-dark);
 	line-height: 1.2;
@@ -76,105 +82,193 @@ body {
 
 .brand-badge {
 	display: inline-block;
-	font-size: 11.5px;
+	font-size: 11px;
 	font-weight: 600;
 	color: var(--primary-color);
 	background: var(--primary-soft);
-	padding: 3px 10px;
+	padding: 2px 9px;
 	border-radius: 12px;
 	margin-top: 4px;
 }
 
 .brand-desc {
 	color: var(--text-muted);
-	font-size: 14.5px;
-	line-height: 1.6;
-	margin-bottom: 20px;
+	font-size: 14px;
+	line-height: 1.55;
+	margin-bottom: 16px;
 }
 
-/* 4. Tombol Install & Tombol Kirim Pesan (Menyatu Satu Warna) */
-#installBtn,
-button.button-primary,
-input[type="submit"].button-primary,
-#root button {
-	background-color: var(--primary-color) !important;
-	border: none !important;
-	color: #ffffff !important;
-	border-radius: 24px !important;
-	font-size: 14px !important;
-	font-weight: 600 !important;
-	height: 42px;
-	line-height: 42px;
-	padding: 0 22px;
-	text-transform: none !important;
-	letter-spacing: 0.3px;
-	box-shadow: 0 4px 12px rgba(0, 136, 204, 0.25);
-	transition: background-color 0.2s ease, transform 0.15s ease;
-	cursor: pointer;
+/* Kotak Link Ruangan */
+.room-link-box {
+	width: 100%;
+	background: #f0f6fa;
+	padding: 12px;
+	border-radius: 14px;
+	margin-bottom: 14px;
+	border: 1px solid rgba(0, 136, 204, 0.18);
 }
 
-#installBtn {
+.room-link-box label {
+	font-size: 11px;
+	font-weight: 700;
+	color: var(--primary-color);
+	text-transform: uppercase;
+	letter-spacing: 0.4px;
+	margin-bottom: 6px;
+	display: block;
+}
+
+#roomLinkInput {
+	width: 100% !important;
+	max-width: 100% !important;
+	height: 36px !important;
+	font-size: 12.5px !important;
+	padding: 6px 12px !important;
+	border-radius: 10px !important;
+	border: 1px solid #cce3f0 !important;
+	background: #ffffff !important;
+	color: var(--text-dark) !important;
+	margin-bottom: 8px !important;
+}
+
+.link-btn-group {
+	display: flex;
+	gap: 8px;
 	width: 100%;
 }
 
-#installBtn:hover,
-button.button-primary:hover,
-#root button:hover {
-	background-color: var(--primary-hover) !important;
-	transform: translateY(-1px);
+.link-btn-group button {
+	flex: 1;
+	height: 36px !important;
+	line-height: 36px !important;
+	padding: 0 10px !important;
+	font-size: 12.5px !important;
+	border-radius: 18px !important;
+	border: none !important;
+	color: #ffffff !important;
+	font-weight: 600 !important;
+	text-transform: none !important;
+	margin: 0 !important;
+	cursor: pointer;
 }
 
-/* 5. Kotak Ruang Chat Utama (#root) */
+#copyLinkBtn {
+	background-color: #00a884 !important;
+}
+
+#shareLinkBtn {
+	background-color: var(--primary-color) !important;
+}
+
+/* Tombol Install */
+#installBtn {
+	width: 100% !important;
+	height: 42px !important;
+	line-height: 42px !important;
+	background-color: var(--primary-color) !important;
+	border: none !important;
+	color: #ffffff !important;
+	border-radius: 21px !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	text-transform: none !important;
+	padding: 0 16px !important;
+	margin: 0 !important;
+	box-shadow: 0 4px 12px rgba(0, 136, 204, 0.25);
+	cursor: pointer;
+}
+
+#installBtn:hover {
+	background-color: var(--primary-hover) !important;
+}
+
+/* Panel Kanan (Kotak Chat & Form Daftar/Login) */
 #root {
 	background: var(--card-bg);
-	backdrop-filter: blur(10px);
 	border-radius: 20px;
-	padding: 24px;
-	margin-top: 16px;
+	padding: 20px;
+	margin-top: 12px;
 	box-shadow: 0 8px 28px rgba(17, 27, 33, 0.07);
 	border: 1px solid var(--border-soft);
-	min-height: 72vh;
+	min-height: 70vh;
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
+	overflow: hidden;
 }
 
-/* 6. Kolom Ketik Pesan (Input Text) Ala Messenger */
+#root .chat.container {
+	width: 100% !important;
+	max-width: 100% !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+}
+
+/* Input Form Daftar / Login */
 #root input[type="text"],
+#root input[type="email"],
+#root input[type="password"],
 #root textarea {
+	width: 100% !important;
+	max-width: 100% !important;
 	background-color: #f0f4f8 !important;
 	border: 1.5px solid transparent !important;
-	border-radius: 24px !important;
-	padding: 10px 18px !important;
-	height: 44px;
+	border-radius: 22px !important;
+	padding: 10px 16px !important;
+	height: 42px !important;
 	color: var(--text-dark) !important;
-	font-size: 14.5px;
-	transition: all 0.2s ease;
+	font-size: 14px !important;
+	margin-bottom: 0 !important;
 }
 
-#root input[type="text"]:focus,
-#root textarea:focus {
+#root input:focus {
 	background-color: #ffffff !important;
 	border-color: var(--primary-color) !important;
-	box-shadow: 0 0 0 3px var(--primary-soft) !important;
-	outline: none;
+	outline: none !important;
 }
 
-/* 7. Gelembung / Baris Pesan di Dalam Chat */
-#root ul,
-#root .messages {
-	list-style: none;
-	padding: 0;
-	margin: 0 0 16px 0;
+#root button.button-primary {
+	background-color: var(--primary-color) !important;
+	border: none !important;
+	color: #ffffff !important;
+	border-radius: 22px !important;
+	height: 42px !important;
+	line-height: 42px !important;
+	padding: 0 20px !important;
+	font-size: 13.5px !important;
+	font-weight: 600 !important;
+	text-transform: none !important;
+	margin: 0 !important;
+	flex-shrink: 0;
+	cursor: pointer;
 }
 
-#root li {
-	background: var(--primary-soft);
-	color: var(--text-dark);
-	padding: 10px 16px;
-	border-radius: 16px 16px 16px 4px;
-	margin-bottom: 10px;
-	font-size: 14.5px;
-	line-height: 1.5;
-	border: 1px solid rgba(0, 136, 204, 0.1);
+#root button.button-primary:hover {
+	background-color: var(--primary-hover) !important;
+}
+
+/* Perbaikan Baris Input Pesan & Tombol Send agar Tidak Keluar Area */
+#root form.row {
+	display: flex !important;
+	align-items: center !important;
+	gap: 8px !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	margin: 0 !important;
+}
+
+#root form.row input[type="text"] {
+	flex: 1 1 auto !important;
+	width: auto !important;
+	min-width: 0 !important;
+	max-width: 100% !important;
+}
+
+#root form.row button[type="submit"] {
+	flex: 0 0 auto !important;
+	width: auto !important;
+	padding: 0 18px !important;
 }
