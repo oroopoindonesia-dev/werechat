@@ -1,42 +1,56 @@
-# Durable Chat App
+<div align="center">
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/cloudflare/templates/tree/main/durable-chat-template)
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20,24,30&height=220&section=header&text=WereChat&fontSize=75&fontColor=fff&animation=twinkling&fontAlignY=38&desc=Private%20%E2%80%A2%20Fast%20%E2%80%A2%20Instant%20Online%20Chat&descAlignY=62&descSize=22" width="100%" alt="WereChat Banner" />
 
-![Template Preview](https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/da00d330-9a3b-40a2-e6df-b08813fb7200/public)
+<br />
 
-<!-- dash-content-start -->
+<img src="https://img.shields.io/badge/💬_CHAT_APP-WereChat-FF6B6B?style=for-the-badge" alt="WereChat" />
+<img src="https://img.shields.io/badge/🔒_PRIVACY-Private_Conversations-4ECDC4?style=for-the-badge" alt="Private" />
+<img src="https://img.shields.io/badge/🔗_UNIQUE_ID-Auto_Generated_Link-FFE66D?style=for-the-badge" alt="Unique ID" />
+<img src="https://img.shields.io/badge/📱_PWA-Supported-A855F7?style=for-the-badge" alt="PWA" />
 
-With this template, you can deploy your own chat app to converse with other users in real-time. Going to the [demo website](https://durable-chat-template.templates.workers.dev) puts you into a unique chat room based on the ID in the url. Share that ID with others to chat with them! This is powered by [Durable Objects](https://developers.cloudflare.com/durable-objects/) and [PartyKit](https://www.partykit.io/).
+<br /><br />
 
-## How It Works
+<a href="https://werechat.oroopoindonesia.workers.dev">
+  <img src="https://img.shields.io/badge/🌐_OPEN_WEBSITE-WereChat_App-00C853?style=for-the-badge" alt="Open WereChat Website" />
+</a>
 
-Users are assigned their own chat room when they first visit the page, and can talk to others by sharing their room URL. When someone joins the chat room, a WebSocket connection is opened with a [Durable Object](https://developers.cloudflare.com/durable-objects/) that stores and synchronizes the chat history.
+</div>
 
-The Durable Object instance that manages the chat room runs in one location, and handles all incoming WebSocket connections. Chat messages are stored and retrieved using the [Durable Object SQL Storage API](https://developers.cloudflare.com/durable-objects/api/sql-storage/). When a new user joins the room, the existing chat history is retrieved from the Durable Object for that room. When a user sends a chat message, the message is stored in the Durable Object for that room and broadcast to all other users in that room via WebSocket connection. This template uses the [PartyKit Server API](https://docs.partykit.io/reference/partyserver-api/) to simplify the connection management logic, but could also be implemented using Durable Objects on their own.
+---
 
-<!-- dash-content-end -->
+## 🌈 About WereChat
 
-## Getting Started
+> **WereChat** is a chat application that allows you to chat online with your friends. Conversations are private; simply sign up or log in to your account, and the system will automatically generate a unique ID link that you can share with your friends! The platform also supports **PWA (Progressive Web App)** functionality.
 
-Outside of this repo, you can start a new project with this template using [C3](https://developers.cloudflare.com/pages/get-started/c3/) (the `create-cloudflare` CLI):
+---
 
-```
-npm create cloudflare@latest -- --template=cloudflare/templates/durable-chat-template
-```
+## ✨ Highlights
 
-A live public deployment of this template is available at [https://durable-chat-template.templates.workers.dev](https://durable-chat-template.templates.workers.dev)
+| Feature | Description | Status |
+| :--- | :--- | :---: |
+| 🔒 **Private Chat** | Safe and private online conversations with your friends | <img src="https://img.shields.io/badge/PRIVATE-10B981?style=flat-square" alt="Private" /> |
+| 🔗 **Unique ID Link** | Automatically generated after signing up or logging in | <img src="https://img.shields.io/badge/AUTO_LINK-3B82F6?style=flat-square" alt="Auto Link" /> |
+| 📱 **PWA Support** | Install and use it smoothly like a native app | <img src="https://img.shields.io/badge/PWA_READY-EC4899?style=flat-square" alt="PWA Ready" /> |
+| ⚡ **Easy to Start** | Just sign up, log in, share your link, and start chatting | <img src="https://img.shields.io/badge/SIMPLE-F59E0B?style=flat-square" alt="Simple" /> |
 
-## Setup Steps
+---
 
-1. Install the project dependencies with a package manager of your choice:
-   ```bash
-   npm install
-   ```
-2. Deploy the project!
-   ```bash
-   npx wrangler deploy
-   ```
-3. Monitor your worker
-   ```bash
-   npx wrangler tail
-   ```
+## 🚀 How to Get Started
+
+1. **Visit the website:** [https://werechat.oroopoindonesia.workers.dev](https://werechat.oroopoindonesia.workers.dev)
+2. **Sign up** or **log in** to your account.
+3. Get your **unique ID link** automatically generated by the system.
+4. **Share the link** with your friends and enjoy private online chatting!
+
+---
+
+<div align="center">
+
+<img src="https://img.shields.io/badge/THANK_YOU_FOR_VISITING!-FF1493?style=for-the-badge" alt="Thank You" />
+
+<br /><br />
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20,24,30&height=120&section=footer" width="100%" alt="Footer Wave" />
+
+</div>
